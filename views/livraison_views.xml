@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Liste (Tree) -->
+    <record id="view_livraison_tree" model="ir.ui.view">
+        <field name="name">livraison.interne.tree</field>
+        <field name="model">livraison.interne</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="demandeur"/>
+                <field name="date_livraison"/>
+                <field name="etat"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Formulaire -->
+    <record id="view_livraison_form" model="ir.ui.view">
+        <field name="name">livraison.interne.form</field>
+        <field name="model">livraison.interne</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="etat" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="demandeur"/>
+                        </group>
+                        <group>
+                            <field name="date_livraison"/>
+                            <field name="departement_origine"/>
+                            <field name="departement_dest"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Détails des articles">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour le menu -->
+    <record id="action_livraison_interne" model="ir.actions.act_window">
+        <field name="name">Livraisons Internes</field>
+        <field name="res_model">livraison.interne</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_livraison_root" name="Livraisons" sequence="10"/>
+    <menuitem id="menu_livraison_sub" name="Gestion Livraisons" parent="menu_livraison_root" action="action_livraison_interne"/>
+</odoo>
